@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>javascript_page</title>
+	<style>
+		@font-face {
+			font-family: yellowbanana;
+			src: url("Yellow Banana.otf");
+		} @font-face {
+			font-family: badcomic;
+			src:url("BadComic-Regular.ttf");
+		} body {
+			background: whitesmoke;
+		} #page {
+			width: 1024px;
+			height: 1328px;
+			background: white;
+			border: 1px solid gray;
+			box-shadow: 2px 3px 6px lightgray;
+			margin: 24px auto;
+		} #banner {
+			width: inherit;
+		} h1 {
+			text-align: center;
+			margin: auto;
+			font: 42pt/1.6em yellowbanana;
+		} h2 {
+			text-align: center;
+			margin: auto;
+			font: 18pt/1.0em badcomic;
+		} #dragItem {
+			width: auto;
+			position: absolute;
+			left: auto;
+			top: auto;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: grab;
+			user-select: none;
+			border-radius: 8px;
+			margin: auto;
+		} #star {
+				width: 190px;
+		} 
+	</style>
+</head>
+
+<body>
+	<div id="page">
+		<img id="banner" src="rebeccasugar.jpeg"/>
+		<h1>Let's Play a Game!</h1>
+		<h2>Click on the star and move it around the area!</h2>
+<div id="dragItem" draggable="true">
+	<img id="star" src="star.png"/> </div>
+	</div>	
+<script>
+	const dragItem = document.getElementById("dragItem");
+	let offsetX=0;
+	let offsetY=0;
+	let dragging = false;
+	dragItem.addEventListener("mousedown", function(e) {
+				dragging = true;
+				offsetX = e.clientX - dragItem.offsetLeft;
+				offsetY = e.clientY - dragItem.offsetTop;	  
+				dragItem.style.cursor = "grabbing";
+							  });
+document.addEventListener("mousemove", function(e) {
+		if (!dragging) return;
+		dragItem.style.left = (e.clientX - offsetX) + "px";
+		dragItem.style.top = (e.clientY - offsetY) + "px";
+	});
+document.addEventListener ("mouseup", function (){
+		dragging = false;
+		dragItem.style.cursor = "grab";
+	});
+</script>
+
+</body>
+</html>
