@@ -20,7 +20,7 @@
 			box-shadow: 2px 3px 6px lightgray;
 			margin: 24px auto;
 		} #banner {
-			width: inherit;
+			width: 100%;
 		} h1 {
 			text-align: center;
 			margin: auto;
@@ -29,53 +29,51 @@
 			text-align: center;
 			margin: auto;
 			font: 18pt/1.0em badcomic;
-		} #dragItem {
-			width: auto;
-			position: absolute;
-			left: auto;
-			top: auto;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			cursor: grab;
-			user-select: none;
-			border-radius: 8px;
-			margin: auto;
-		} #star {
-				width: 190px;
-		} 
+		} ul {
+			width: 950px;
+			height: 50px;
+			text-align: center;
+			margin: 36px auto;
+			display: grid;
+			grid-template: auto / repeat(4,auto);
+		} li {
+			list-style: none;
+			font: 12pt/3em badcomic;
+			text-align: center;
+			background: #66ccff;
+			border-radius: 12px;
+			margin: 3px;
+		} a {
+			text-decoration: none;
+			color: black;
+		} a li:hover {
+			background: #ccffff;
+		} #draggable {
+			width: 200px;
+		}
 	</style>
 </head>
 
 <body>
 	<div id="page">
 		<img id="banner" src="rebeccasugar.jpeg"/>
+		<ul>
+			<a href="../Homepage.html"><li>Home</li></a>
+			<a href="https://acunam446.github.io/Video_test_1/page1_video.html"><li>Art Video</li></a>
+			 <a href="https://acunam446.github.io/grc365_animationpage/animation_index"><li>Animation</li></a>
+			<a href="../form_site/forms_index.html"><li>Contact Info</li></a>
+		</ul>
 		<h1>Let's Play a Game!</h1>
-		<h2>Click on the star and move it around the area!</h2>
-<div id="dragItem" draggable="true">
-	<img id="star" src="star.png"/> </div>
-	</div>	
-<script>
-	const dragItem = document.getElementById("dragItem");
-	let offsetX=0;
-	let offsetY=0;
-	let dragging = false;
-	dragItem.addEventListener("mousedown", function(e) {
-				dragging = true;
-				offsetX = e.clientX - dragItem.offsetLeft;
-				offsetY = e.clientY - dragItem.offsetTop;	  
-				dragItem.style.cursor = "grabbing";
-							  });
-document.addEventListener("mousemove", function(e) {
-		if (!dragging) return;
-		dragItem.style.left = (e.clientX - offsetX) + "px";
-		dragItem.style.top = (e.clientY - offsetY) + "px";
-	});
-document.addEventListener ("mouseup", function (){
-		dragging = false;
-		dragItem.style.cursor = "grab";
-	});
-</script>
+		<h2>Click on the star and drag it around the area!</h2>
+		<img id="draggable" src="star.png"/>
+	</div>
+	<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+ <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
+ <script>
+ $( function() {
+   $( "#draggable" ).draggable();
+ } );
+ </script>
 
 </body>
 </html>
